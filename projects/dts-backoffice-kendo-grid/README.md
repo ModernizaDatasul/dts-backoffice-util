@@ -53,7 +53,7 @@ Segue abaixo as dependência utilizadas e as respectivas **versões homologadas*
 | @progress/kendo-angular-treeview | Não Usa | 7.1.5 | 12.1.0 | 15.5.0 | 16.4.0 | 17.1.0 | 20.0.2 | 21.3.0 |
 | @progress/kendo-data-query | 1.5.2 | 1.7.0 | 1.7.0 | 1.7.0 | 1.7.0 | 1.7.0 | 1.7.1 | 1.7.2 |
 | @progress/kendo-drawing | 1.9.1 | 1.19.0 | 1.19.0 | 1.19.0 | 1.20.1 | 1.21.0 | 1.21.2 | 1.23.1 |
-| @progress/kendo-licensing | Não Usa | 1.3.3 | 1.3.3 | 1.3.3 | 1.3.3 | 1.3.3 | 1.7.0 | 1.8.0 |
+| @progress/kendo-licensing | Não Usa | 1.3.3 | 1.3.3 | 1.3.3 | 1.3.3 | 1.4.0 | 1.7.0 | 1.8.0 |
 | @progress/kendo-theme-default | 2.63.0 | 6.7.0 | 6.7.0 | 7.2.0 | 8.2.1 | 10.1.0 | 11.2.0 | 12.3.0 |
 
 **Instalação do Pacote:**
