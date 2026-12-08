@@ -12,6 +12,7 @@ Segue abaixo as últimas versões da Biblioteca, conforme a versão do PO-UI e A
 
 | PO-UI | Angular | Versão dtsBackofficeUtil |
 |-|-|-|
+| v22 | v22 | 22.0.0 |
 | v21 | v21 | 21.2.1 |
 | v20 | v20 | 20.2.1 |
 | v19 | v19 | 19.6.1 |

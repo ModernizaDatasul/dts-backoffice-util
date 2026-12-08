@@ -1,5 +1,10 @@
 # Changelog
 
+**22.0.0 (09-12-2026):**
+
+Melhorias:
+- ATUALIZAÇÃO: **PO-UI v22** E **ANGULAR v22**.
+
 **21.2.0 / 21.2.1 (03-09-2026):**
 
 Correção:

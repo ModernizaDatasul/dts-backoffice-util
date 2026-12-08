@@ -3,7 +3,7 @@ import { TotvsScheduleExecutionComponent } from './components/totvs-schedule-exe
 import { FormsModule } from '@angular/forms';
 import { PoModule } from '@po-ui/ng-components';
 import { CommonModule } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { TotvsScheduleExecutionService } from './components/totvs-schedule-execution/totvs-schedule-execution.service';
 import { TotvsMapComponent } from './components/totvs-map/totvs-map.component';
 import { DtsDateFormatPipe } from './pipes/dts-date-format.pipe';
@@ -26,7 +26,7 @@ import { DtsDateFormatPipe } from './pipes/dts-date-format.pipe';
   ],
   providers: [
     TotvsScheduleExecutionService,
-    provideHttpClient(withInterceptorsFromDi())
+    provideHttpClient(withXhr(), withInterceptorsFromDi())
   ]
 })
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { PoRadioGroupOption, PoI18nService, PoNotificationService, PoLookupColumn } from '@po-ui/ng-components';
 import { IExecutionStatus, IScheduleParameters, ScheduleParameters } from './totvs-schedule-execution.model';
 import { NgForm } from '@angular/forms';
@@ -8,6 +8,7 @@ import { TotvsScheduleExecutionService } from './totvs-schedule-execution.servic
     selector: 'app-totvs-schedule-execution',
     templateUrl: './totvs-schedule-execution.component.html',
     styleUrls: ['./totvs-schedule-execution.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 
