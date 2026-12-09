@@ -8,7 +8,7 @@ import { Observable, of } from 'rxjs';
 export class UserLoginService {
     constructor(public http: HttpClient) { }
 
-    getUserLogin(): Observable<string> {
+    getUserLogin(): Observable<string | null | undefined> {
         if (sessionStorage.getItem('username')) {
             return of(sessionStorage.getItem('username'));
         }

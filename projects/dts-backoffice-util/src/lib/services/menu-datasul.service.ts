@@ -15,7 +15,7 @@ export class MenuDatasulService {
      * program['prg'] = "cd0210";
      * program['params'] = '01|123456'
      */
-    public callProgress(program) {
+    public callProgress(program: any) {
         parent.postMessage({ program }, '*');
     }
 
@@ -25,7 +25,7 @@ export class MenuDatasulService {
      * notification['title'] = 'Notification Title'
      * notification['detail'] = 'Notification Detail'
      */
-    public sendNotification(notification) {
+    public sendNotification(notification: any) {
         parent.postMessage({ notification }, '*');
     }
 
@@ -116,7 +116,7 @@ export class MenuDatasulService {
             });
         }
 
-        const aRequest = [];
+        const aRequest: Array<Observable<Object>> = [];
         programList.forEach(programSearch => {
             aRequest.push(this.http.post<Object>(this.urlMenuPrograms, this.getPayloadSearchProg(programSearch)));
         });
@@ -136,7 +136,7 @@ export class MenuDatasulService {
                         Array.isArray(responseProg.programs) &&
                         responseProg.programs.length > 0) {
 
-                        responseProg.programs.forEach(prog => {
+                        responseProg.programs.forEach((prog: { prg: string }) => {
                             if (prog.prg === programList[idx]) {
                                 hasAcess = true;
                             }

@@ -82,7 +82,7 @@ export class DisclaimerUtil {
     }
 
     public makeDisclaimerFromDate(property: string, value: Date, hideClose = false): PoDisclaimer {
-        const dDate: Date = this.ajustDate(value);
+        const dDate: Date = this.ajustDate(value) || value;
 
         if (!this.isValidDate(dDate)) {
             return { label: '', property: '', value: '' };
@@ -246,8 +246,8 @@ export class DisclaimerUtil {
     }
 
     public makeDisclaimerFromRangeDate(property: string, value: IFilterRangeDate, hideClose = false, validateEqual = true): PoDisclaimer {
-        let valInitDate: Date = this.ajustDate(value.valInitial);
-        let valFinalDate: Date = this.ajustDate(value.valFinal);
+        let valInitDate: Date | null = this.ajustDate(value.valInitial);
+        let valFinalDate: Date | null = this.ajustDate(value.valFinal);
 
         if (!this.isValidDate(valInitDate)) {
             valInitDate = value.iniInitial;
@@ -268,7 +268,7 @@ export class DisclaimerUtil {
             hideClose,
             label: this.poI18nPipe.transform(
                 this.literals['filterRange'],
-                [this.literals[property], valInitDate.toLocaleDateString(), valFinalDate.toLocaleDateString()]),
+                [this.literals[property], valInitDate?.toLocaleDateString(), valFinalDate?.toLocaleDateString()]),
             property: `${property}`,
             value: `${this.dateToQueryParam(valInitDate)};${this.dateToQueryParam(valFinalDate)}`
         };
@@ -326,14 +326,14 @@ export class DisclaimerUtil {
     }
 
     public atzDateFromDisclamer(disclaimers: Array<PoDisclaimer>, property: string, defaultValue: Date): Date {
-        let returnValue: Date = this.ajustDate(defaultValue);
+        let returnValue: Date = this.ajustDate(defaultValue) || defaultValue;
 
         if (disclaimers && disclaimers.length > 0) {
             disclaimers.find((item) => {
                 if (item.property === property) {
                     if (item.value === null) { return false; }
 
-                    returnValue = this.ajustDate(item.value);
+                    returnValue = this.ajustDate(item.value) || item.value;
                     return true;
                 }
                 return false;
@@ -355,7 +355,7 @@ export class DisclaimerUtil {
     public atzMultiSelectFromDisclamer(type: string, disclaimers: Array<PoDisclaimer>, property: string,
         defaultValue: Array<PoMultiselectOption>): Array<any> {
 
-        let returnValue = [];
+        let returnValue: Array<any> = [];
         defaultValue.map(item => {
             returnValue.push(item.value);
         });
@@ -366,7 +366,7 @@ export class DisclaimerUtil {
                     if (item.value === null || item.value === 'all' || item.value === 'none') { return false; }
 
                     returnValue = [];
-                    item.value.split(',').forEach(itemOpt => {
+                    item.value.split(',').forEach((itemOpt: string | number) => {
                         if (type === 'char') { returnValue.push(itemOpt); }
                         if (type === 'number') { returnValue.push(+itemOpt); }
                     });
@@ -382,7 +382,7 @@ export class DisclaimerUtil {
     public atzCheckboxFromDisclamer(disclaimers: Array<PoDisclaimer>, property: string,
         options: Array<PoCheckboxGroupOption>): Array<string> {
 
-        let returnValue = [];
+        let returnValue: Array<string> = [];
         options.map(item => {
             returnValue.push(item.value);
         });
@@ -393,7 +393,7 @@ export class DisclaimerUtil {
                     if (item.value === null || item.value === 'all' || item.value === 'none') { return false; }
 
                     returnValue = [];
-                    item.value.split(',').forEach(itemOpt => {
+                    item.value.split(',').forEach((itemOpt: string) => {
                         returnValue.push(itemOpt);
                     });
 
@@ -442,7 +442,7 @@ export class DisclaimerUtil {
     public atzDatepickerRangeFromDisclamer(disclaimers: Array<PoDisclaimer>, property: string,
         rangeDate: PoDatepickerRange): PoDatepickerRange {
 
-        let filterRangeDate = {
+        let filterRangeDate: IFilterRangeDate = {
             iniInitial: null,
             valInitial: rangeDate ? this.ajustDate(rangeDate.start) : null,
             iniFinal: null,
@@ -452,7 +452,8 @@ export class DisclaimerUtil {
         filterRangeDate = this.atzRangeDateFromDisclamer(disclaimers, property, filterRangeDate);
 
         if (filterRangeDate.valInitial === null || filterRangeDate.valFinal === null) {
-            return null;
+            let rangeNull: PoDatepickerRange = { start: '', end: '' };
+            return rangeNull;
         }
 
         return {
@@ -510,14 +511,14 @@ export class DisclaimerUtil {
 
         if (!value || value === '') { return rangeDate; }
 
-        rangeDate.valInitial = this.queryParamToDate(value.split(';')[0]);
-        rangeDate.valFinal = this.queryParamToDate(value.split(';')[1]);
+        rangeDate.valInitial = this.queryParamToDate(value.split(';')[0]) || rangeDate.valInitial;
+        rangeDate.valFinal = this.queryParamToDate(value.split(';')[1]) || rangeDate.valFinal;
         if (rangeDate.valFinal === null || rangeDate.valFinal === undefined) { rangeDate.valFinal = rangeDate.iniFinal; }
 
         return rangeDate;
     }
 
-    public dateToQueryParam(date: Date): string {
+    public dateToQueryParam(date: Date | null): string | null {
         if (date === null) { return null; }
 
         const iDay = date.getDate();
@@ -527,7 +528,7 @@ export class DisclaimerUtil {
         return `${iYear}-${this.pad(iMonth)}-${this.pad(iDay)}`;
     }
 
-    public queryParamToDate(param: string): Date {
+    public queryParamToDate(param: string): Date | null {
         if (param === null) { return null; }
 
         const iDay = +param.split('-')[2];
@@ -537,11 +538,12 @@ export class DisclaimerUtil {
         return new Date(iYear, iMonth - 1, iDay);
     }
 
-    public isValidDate(date: Date) {
+    public isValidDate(date: Date | null): boolean {
+        if (!date) return false;
         return date instanceof Date && !isNaN(date.getTime());
     }
 
-    public ajustDate(param: any): Date {
+    public ajustDate(param: any): Date | null {
         if (param === null) { return null; }
         if (param instanceof Date) { return param; }
         if (!param) { return param; }

@@ -18,15 +18,15 @@ export class TotvsScheduleExecutionService {
     //private urlJobScheduler = '/jobScheduler';
     //private urlJobExecution = '/jobExecution';
 
-    private jobExecutionSubscription$: Subscription;
+    private jobExecutionSubscription$: Subscription | null = null;
 
     constructor(public http: HttpClient) { }
 
     getFilteredItems(params: PoLookupFilteredItemsParams): Observable<any> {
         const urlParams = new Array<string>();
 
-        urlParams.push(`pageSize=${params.pageSize.toString()}`);
-        urlParams.push(`page=${params.page.toString()}`);
+        urlParams.push(`pageSize=${params.pageSize?.toString()}`);
+        urlParams.push(`page=${params.page?.toString()}`);
 
         if (params.filter && params.filter.length > 0) {
             urlParams.push(`quickSearch=${params.filter}`);
@@ -125,10 +125,11 @@ export class TotvsScheduleExecutionService {
     }
 
     private transformExecution(type: string, response: any): IExecutionStatus {
-        if (!response || !response.items || response.items.length === 0) { return; }
+        const execStatus = new ExecutionStatus();
+
+        if (!response || !response.items || response.items.length === 0) { return execStatus; }
         response = response.items[0];
 
-        const execStatus = new ExecutionStatus();
         execStatus.jobScheduleID = response.jobScheduleID;
         execStatus.executionID = response.executionID;
         execStatus.startedDate = response.startedDate;

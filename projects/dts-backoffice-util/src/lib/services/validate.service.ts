@@ -18,7 +18,7 @@ export class ValidateService {
             validation.fields.forEach(validField => {
                 changedField = fields.find(field => field.property === validField.property);
                 if(changedField){
-                    Object.keys(validField).forEach(function(key) {
+                    (Object.keys(validField) as Array<keyof PoDynamicFormField>).forEach(function(key) {
                         if (key !== 'property'){
                             changedField[key] = validField[key]
                         }

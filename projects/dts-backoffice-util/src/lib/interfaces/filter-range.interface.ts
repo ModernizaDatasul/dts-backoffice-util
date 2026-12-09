@@ -13,8 +13,8 @@ export interface IFilterRangeNumber {
 }
 
 export interface IFilterRangeDate {
-  iniInitial: Date;
-  iniFinal: Date;
-  valInitial: Date;
-  valFinal: Date;
+  iniInitial: Date | null;
+  iniFinal: Date | null;
+  valInitial: Date | null;
+  valFinal: Date | null;
 }

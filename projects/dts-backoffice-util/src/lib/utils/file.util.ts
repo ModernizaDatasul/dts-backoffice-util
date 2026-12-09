@@ -9,7 +9,7 @@ export class FileUtil {
         this.download(dataBlob, fileName);
     }
 
-    static downloadData(data: Array<any>, dwldDataParam: IDownloadDataParams = null): void {
+    static downloadData(data: Array<any>, dwldDataParam: IDownloadDataParams | null = null): void {
         if (!data) { return; }
 
         if (!dwldDataParam) { dwldDataParam = new DownloadDataParams(); }
@@ -71,8 +71,8 @@ export class FileUtil {
         const lineDelimiter = '\n';
 
         let columnOrig = null;
-        let columnHeader = null;
-        const keys = [];
+        let columnHeader = '';
+        const keys: string[] = [];
         let includeKey: boolean;
 
         if (dwldDataParam.columnList &&
@@ -166,9 +166,9 @@ export interface IDownloadDataParams {
 }
 
 export class DownloadDataParams implements IDownloadDataParams {
-    fileName: string;
+    fileName = '';
     literals: any;
-    columnDelimiter: string;
-    columnList: Array<string>;
-    columnExclude: Array<string>;
+    columnDelimiter = '';
+    columnList: Array<string> = [];
+    columnExclude: Array<string> = [];
 }

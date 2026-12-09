@@ -40,7 +40,7 @@ export class DateUtil {
     }
 
     /* Ajusta a data para o padrão DATE - utilizada nos construtores dos modelos */
-    static ajustDateToModel(values: Object = {}, fieldName: string): Date {
+    static ajustDateToModel(values: Record<string, any> = {}, fieldName: string): Date | null {
         if (values.hasOwnProperty(fieldName) && (values[fieldName])) {
             if (values[fieldName].indexOf('T') >= 0) {
                 return new Date(values[fieldName]);
@@ -56,10 +56,10 @@ export class DateUtil {
     }
 
     /* Adicona zero a esquerda do número */
-    static pad(number) {
+    static pad(number: number): string {
         if (number < 10) {
             return '0' + number;
         }
-        return number;
+        return number + '';
     }
 }

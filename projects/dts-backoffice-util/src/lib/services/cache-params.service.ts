@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 
 export class CacheParamsService {
 
-    values = {};
+    values: { [key: string]: any } = {};
 
     constructor() { }
 

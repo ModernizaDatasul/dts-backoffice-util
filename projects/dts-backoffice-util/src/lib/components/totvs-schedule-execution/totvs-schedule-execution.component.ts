@@ -13,14 +13,14 @@ import { TotvsScheduleExecutionService } from './totvs-schedule-execution.servic
 })
 
 export class TotvsScheduleExecutionComponent implements OnInit {
-    @ViewChild('scheduleExecutionForm', { static: true }) scheduleExecutionForm: NgForm;
+    @ViewChild('scheduleExecutionForm', { static: true }) scheduleExecutionForm!: NgForm;
 
-    @Input() programName: string;
-    @Input() externalName: string;
+    @Input() programName = '';
+    @Input() externalName = '';
     @Input() programEMS5 = false;
     @Input() programStyle = 0;
     @Input() programVersion = '';
-    @Input() parameters: [];
+    @Input() parameters = [];
     @Input() paramDigitDef = [];
     @Input() paramDigitData = [];
     @Input() paramSelections = [];
@@ -35,12 +35,12 @@ export class TotvsScheduleExecutionComponent implements OnInit {
         public poNotification: PoNotificationService) {
     }
 
-    executionTypeOptions: Array<PoRadioGroupOption>;
-    frequencyOptions: Array<PoRadioGroupOption>;
-    frequencyTypeOptions: Array<PoRadioGroupOption>;
-    weeklyOptions: Array<PoRadioGroupOption>;
-    zoomRpwServiceColumns: Array<PoLookupColumn>;
-    model: ScheduleParameters;
+    executionTypeOptions = new Array<PoRadioGroupOption>();
+    frequencyOptions = new Array<PoRadioGroupOption>();
+    frequencyTypeOptions = new Array<PoRadioGroupOption>();
+    weeklyOptions = new Array<PoRadioGroupOption>();
+    zoomRpwServiceColumns = new Array<PoLookupColumn>();
+    model = new ScheduleParameters();
     private jsonObject: any = {};
 
     literals: any = {};
@@ -104,7 +104,7 @@ export class TotvsScheduleExecutionComponent implements OnInit {
         return this.model;
     }
 
-    fieldRpwServiceFormat(value) {
+    fieldRpwServiceFormat(value: { code: string | number; name: string }) {
         return `${value.code} - ${value.name}`;
     }
 
@@ -285,13 +285,13 @@ export class TotvsScheduleExecutionComponent implements OnInit {
         }
     }
 
-    finishSchedule(firstSchedure: boolean, isOK: boolean, response: object) {
+    finishSchedule(firstSchedure: boolean, isOK: boolean, response: { jobScheduleID?: string } | null) {
         if (!isOK) {
             this.endExecution.emit(this.model);
             return;
         }
 
-        if (!response['jobScheduleID']) {
+        if (!response?.jobScheduleID) {
             if (firstSchedure) {
                 this.verifyRepeatExecution();
             } else {
@@ -301,7 +301,7 @@ export class TotvsScheduleExecutionComponent implements OnInit {
             return;
         }
 
-        this.rpwService.getExecutionByJobScheduleID(response['jobScheduleID'], this.loading).subscribe({
+        this.rpwService.getExecutionByJobScheduleID(response.jobScheduleID, this.loading).subscribe({
             next: (response: IExecutionStatus) => {
                 if (response) {
                     this.model.listExecutionID.push(response.executionID);
@@ -324,6 +324,7 @@ export class TotvsScheduleExecutionComponent implements OnInit {
     getHourOrMinute(value: string, type: string): number {
         if (type === 'h') { return +value.substring(0, 2); }
         if (type === 'm') { return +value.substring(3, 6); }
+        return 0;
     }
 
     compareHour(hourInit: string, hourFinal: string): boolean {

@@ -6,8 +6,8 @@ Data Criação: 18/04/2019
 import { PoMultiselectOption, PoSelectOption } from '@po-ui/ng-components';
 
 export interface ChartSeries {
-      name?: string;
-      data?: Array<number>;
+    name?: string;
+    data?: Array<number>;
 }
 export interface ChartValues {
     minValue: number;
@@ -60,27 +60,30 @@ export class GenericFunctionsUtils {
 
     static getChartValues(chartData: Array<ChartSeries>): ChartValues {
 
-        let chartValues: ChartValues;
+        let chartValues: ChartValues = { maxValue: 0, minValue: 0 };
 
-        let maxValue,
-            minValue;
-
-        maxValue = undefined;
-        minValue = undefined;
+        let maxValue: number | undefined = undefined;
+        let minValue: number | undefined = undefined;
 
         chartData.map(item => {
-            if (maxValue === undefined && minValue === undefined) {
-                maxValue = item.data[0];
-                minValue = item.data[0];
+            const value = item.data?.[0];
+            if (value === undefined) { return; }
+
+            if (maxValue === undefined || minValue === undefined) {
+                maxValue = value;
+                minValue = value;
             } else {
-                if (item.data < minValue) {
-                    minValue = item.data[0];
+                if (value < minValue) {
+                    minValue = value;
                 }
-                if (item.data > maxValue) {
-                    maxValue = item.data[0];
+                if (value > maxValue) {
+                    maxValue = value;
                 }
             }
         });
+
+        if (!minValue) { minValue = 0; }
+        if (!maxValue) { maxValue = 0; }
 
         if (maxValue > 0 && minValue > 0) {
             chartValues = { maxValue: maxValue, minValue: 0 };
@@ -102,10 +105,6 @@ export class GenericFunctionsUtils {
         if (maxValue === 0 && minValue < 0) {
             const max = (minValue / 3) * (- 1);
             chartValues = { maxValue: max, minValue: minValue };
-        }
-
-        if (maxValue === 0 && minValue === 0) {
-            chartValues = { maxValue: undefined, minValue: undefined };
         }
 
         chartValues.maxValue = Math.round(chartValues.maxValue);
@@ -183,12 +182,15 @@ export class GenericFunctionsUtils {
             return false;
         }
 
-        for (const content in firstObject) {
+        const first = firstObject as Record<string, unknown>;
+        const second = secondObject as Record<string, unknown>;
+
+        for (const content in first) {
             if (content.substr(0, 1) === '$' || content.substr(0, 1) === '_') {
                 continue;
             }
 
-            if (firstObject[content] !== secondObject[content]) {
+            if (first[content] !== second[content]) {
                 return false;
             }
 
@@ -214,19 +216,20 @@ export class GenericFunctionsUtils {
         return `${reference}${random}`;
     }
 
-    public pad(number): string {
+    public pad(number: number): string {
         if (number < 10) {
             return '0' + number;
         }
         if (number > 99) {
             return (number + '').slice(2, 4);
         }
-        return number;
+        return number + '';
     }
 
     public focusInternalInput(idField: string) {
         const fieldComponent = document.getElementById(idField);
+        if (!fieldComponent) { return; }
         const fieldInput = (<HTMLScriptElement[]><any>fieldComponent.getElementsByClassName('po-input'))[0];
-        fieldInput.focus();
+        fieldInput?.focus();
     }
 }

@@ -5,11 +5,11 @@ Data Criação: 06/08/2018
 
 import { Injectable } from '@angular/core';
 import { PoBreadcrumb } from '@po-ui/ng-components';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 @Injectable()
 export class BreadcrumbControlService {
-    breadcrumb: PoBreadcrumb;
+    breadcrumb: PoBreadcrumb = { items: [] };
 
     constructor() { }
 
@@ -18,14 +18,16 @@ export class BreadcrumbControlService {
     }
 
     public addBreadcrumb(literal: string, activatedRoute: ActivatedRoute): void {
-        this.addBreadcrumbURL(literal, decodeURIComponent(activatedRoute.snapshot['_routerState'].url));
+        // `_routerState` is an internal Angular property, not part of the public ActivatedRouteSnapshot typing.
+        const snapshot = activatedRoute.snapshot as ActivatedRouteSnapshot & { _routerState: { url: string } };
+        this.addBreadcrumbURL(literal, decodeURIComponent(snapshot._routerState.url));
     }
 
     public addBreadcrumbURL(literal: string, url: string): void {
         if (!literal || literal === '') { return; }
         if (!this.breadcrumb) { this.newBreadcrumb(); }
 
-        const breadcrumbAux = { items: [] };
+        const breadcrumbAux: PoBreadcrumb = { items: [] };
 
         for (let idx = 0; idx < this.breadcrumb.items.length; idx++) {
             if (this.breadcrumb.items[idx].label !== literal) {
@@ -56,7 +58,7 @@ export class BreadcrumbControlService {
         if (!this.breadcrumb || !this.breadcrumb.items) { return; }
         if (this.breadcrumb.items.length === 0) { return; }
 
-        const breadcrumbAux = { items: [] };
+        const breadcrumbAux: PoBreadcrumb = { items: [] };
 
         for (let idx = 0; idx < this.breadcrumb.items.length; idx++) {
             if (this.breadcrumb.items[idx].label !== literal) {
@@ -74,16 +76,18 @@ export class BreadcrumbControlService {
 
     public getCurrentRouter(): string {
         if (!this.breadcrumb) { this.newBreadcrumb(); }
+        if (!this.breadcrumb.items) { return ''; }
         if (this.breadcrumb.items.length <= 0) { return ''; }
 
-        return this.breadcrumb.items[this.breadcrumb.items.length - 1].link;
+        return this.breadcrumb.items[this.breadcrumb.items.length - 1].link || '';
     }
 
     public getPrevRouter(): string {
         if (!this.breadcrumb) { this.newBreadcrumb(); }
+        if (!this.breadcrumb.items) { return ''; }
         if (this.breadcrumb.items.length <= 1) { return ''; }
 
-        return this.breadcrumb.items[this.breadcrumb.items.length - 2].link;
+        return this.breadcrumb.items[this.breadcrumb.items.length - 2].link || '';
     }
 
     public hasPreviousRouter(): boolean {

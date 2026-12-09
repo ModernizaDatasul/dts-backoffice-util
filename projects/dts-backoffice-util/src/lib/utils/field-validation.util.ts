@@ -132,12 +132,12 @@ export class FieldValidationUtil {
 
     // Valida uma faixa de datas se o inicial é menor que final
     public vldRangeDate(initialField: string, finalField: string, initialValue: Date, finalValue: Date): boolean {
-        if (!initialValue || !finalValue) {
-            return true;
-        }
+        if (!initialValue || !finalValue) { return true; }
 
-        const valInitialDate = this.disclaimerUtil.ajustDate(initialValue).getTime();
-        const valFinalDate = this.disclaimerUtil.ajustDate(finalValue).getTime();
+        const valInitialDate = this.disclaimerUtil.ajustDate(initialValue)?.getTime();
+        const valFinalDate = this.disclaimerUtil.ajustDate(finalValue)?.getTime();
+
+        if (!valInitialDate || !valFinalDate) { return true; }
 
         if (valInitialDate > valFinalDate) {
             this.poNotification.error({
@@ -172,13 +172,12 @@ export class FieldValidationUtil {
     // Valida formato conforme regra: "9" apenas números, "X" qualquer caracter, "!" apenas letras maiúsculas
     public vldFieldFormat(field: string, value: string, format: string, replacePoint = false): boolean {
         let lOK = true;
-        let oldFormat: string;
+        const oldFormat = format;
 
         if (!value) { return lOK; }
 
         /*Retira os pontos do formato*/
         if (replacePoint) {
-            oldFormat = format;
             format = format.replace(/\./g, '');
         }
 
